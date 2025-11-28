@@ -153,7 +153,7 @@ export const GlassInput: React.FC<GlassInputProps> = ({
                 border border-white/10
                 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]
                 hover:shadow-[0_6px_20px_rgba(51,178,160,0.6)] hover:scale-105 active:scale-95
-                ${value.length > 0 ? 'w-12 h-12 opacity-100 scale-100 cursor-pointer pointer-events-auto' : 'w-0 h-0 opacity-0 scale-0 overflow-hidden pointer-events-none'}
+                ${value.length > 0 ? 'w-12 h-12 opacity-100 scale-100 cursor-pointer pointer-events-auto animate-button-pulse' : 'w-0 h-0 opacity-0 scale-0 overflow-hidden pointer-events-none'}
               `}
               aria-label="Submit"
             >
@@ -176,6 +176,19 @@ export const GlassInput: React.FC<GlassInputProps> = ({
         </div>
 
       </div>
+      
+      <style>{`
+        @keyframes button-pulse {
+          0%, 100% { box-shadow: 0 4px 15px rgba(51,178,160,0.4); }
+          50% { box-shadow: 0 0 25px rgba(51,178,160,0.8); }
+        }
+        .animate-button-pulse {
+          animation: button-pulse 2s infinite ease-in-out;
+        }
+        .animate-button-pulse:hover {
+          animation-play-state: paused;
+        }
+      `}</style>
     </div>
   );
 };
